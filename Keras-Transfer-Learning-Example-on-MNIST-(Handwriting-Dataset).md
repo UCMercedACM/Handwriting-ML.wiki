@@ -1,4 +1,4 @@
-'''python
+```python
 from __future__ import print_function
 
 import datetime
@@ -127,3 +127,4 @@ for l in feature_layers:
 train_model(model, (x_train_gte5, y_train_gte5), (x_test_gte5, y_test_gte5), num_classes)
 model.save('./models/gte5.h5') #save model trained after trained on 5-9
 
+```
