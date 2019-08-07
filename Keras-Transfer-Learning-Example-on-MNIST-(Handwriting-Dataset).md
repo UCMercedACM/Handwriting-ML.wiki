@@ -1,3 +1,6 @@
+# An annotated Keras example that recognizes characters from 0-9 (train 0-4, then transfer learning on 5-9)
+## the model is saved, and a separate file is used to test the model 
+
 ```python
 from __future__ import print_function
 
@@ -126,5 +129,50 @@ for l in feature_layers:
 
 train_model(model, (x_train_gte5, y_train_gte5), (x_test_gte5, y_test_gte5), num_classes)
 model.save('./models/gte5.h5') #save model trained after trained on 5-9
+
+```
+
+##Testing the saved model
+directory paths will be different
+
+```python
+import keras
+
+from keras.models import load_model
+from keras.preprocessing.image import load_img, img_to_array
+from keras.preprocessing import image
+
+#load models, and test images from directory
+lt5 = load_model('./models/lt5.h5')
+gte5 = load_model('./models/gte5.h5')
+
+#display model information
+#lt5.summary()
+#gte5.summary()
+
+from keras.datasets import mnist
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+import cv2
+import numpy as np
+
+image_path = './test_images/'
+image_name = 'three_black.png'
+image = image_path + image_name
+
+test = cv2.imread(image, 0)
+test = cv2.resize(test, (28,28))
+test = np.reshape(test, [1,28,28,1])
+
+
+#display test image in a window that closes upon pressing waitKey()
+# cv2.imshow('test', test)
+# cv2.waitKey(0)
+# cv2.destroyAllWindows()
+
+score = lt5.predict_classes(test)
+print(score)
+score = gte5.predict_classes(test)
+print(score)
 
 ```
