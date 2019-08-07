@@ -132,7 +132,7 @@ model.save('./models/gte5.h5') #save model trained after trained on 5-9
 
 ```
 
-##Testing the saved model
+## Testing the saved model
 directory paths will be different
 
 ```python
